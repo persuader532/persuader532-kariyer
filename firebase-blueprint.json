@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the application, either a candidate or a firm.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["candidate", "firm"] },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "avatar": { "type": "string" },
+        "createdAt": { "type": "number", "description": "Timestamp" }
+      },
+      "required": ["role", "name", "email", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "An architectural project submitted by a candidate.",
+      "type": "object",
+      "properties": {
+        "architectId": { "type": "string" },
+        "title": { "type": "string" },
+        "image": { "type": "string" },
+        "scale": { "type": "string" },
+        "discipline": { "type": "string" },
+        "software": { "type": "array", "items": { "type": "string" } },
+        "sustainabilityScore": { "type": "number" },
+        "level": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["architectId", "title", "scale", "discipline", "createdAt"]
+    },
+    "Request": {
+      "title": "Request",
+      "description": "A networking or interview request between firm and candidate.",
+      "type": "object",
+      "properties": {
+        "firmId": { "type": "string" },
+        "candidateId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["firmId", "candidateId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles."
+    },
+    "projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Stores projects."
+    },
+    "requests/{requestId}": {
+      "schema": { "$ref": "#/entities/Request" },
+      "description": "Stores interview/contact requests."
+    }
+  }
+}

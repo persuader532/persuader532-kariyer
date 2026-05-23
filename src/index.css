@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-border: #2d2d35;
+  --color-input: #2d2d35;
+  --color-ring: #4285f4;
+  --color-background: #18181c; 
+  --color-foreground: #e8e8e8;
+  
+  --color-primary: #4285f4; 
+  --color-primary-foreground: #ffffff;
+  
+  --color-secondary: #24242b;
+  --color-secondary-foreground: #e0e0e0;
+  
+  --color-muted: #24242b;
+  --color-muted-foreground: #9ca3af;
+  
+  --color-accent: #24242b;
+  --color-accent-foreground: #ffffff;
+  
+  --color-success: #34A853; 
+  --color-success-foreground: #ffffff;
+
+  --color-danger: #ea4335; 
+  --color-warning: #fbbc05; 
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .neo-box {
+    background: #18181c;
+    box-shadow: 8px 8px 16px #111114, -8px -8px 16px #1f1f24;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+  }
+  
+  .neo-box-inset {
+    background: #18181c;
+    box-shadow: inset 6px 6px 12px #111114, inset -6px -6px 12px #1f1f24;
+    border-radius: 1rem;
+  }
+  
+  .neo-btn {
+    background: #18181c;
+    box-shadow: 5px 5px 10px #111114, -5px -5px 10px #1f1f24;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.2s ease;
+  }
+  
+  .neo-btn:hover {
+    box-shadow: 2px 2px 5px #111114, -2px -2px 5px #1f1f24;
+    transform: translateY(1px);
+  }
+
+  .neo-btn:active {
+    box-shadow: inset 4px 4px 8px #111114, inset -4px -4px 8px #1f1f24;
+  }
+  
+  .neon-text-blue { text-shadow: 0 0 10px rgba(66, 133, 244, 0.8), 0 0 20px rgba(66, 133, 244, 0.4); }
+  .neon-text-red { text-shadow: 0 0 10px rgba(234, 67, 53, 0.8), 0 0 20px rgba(234, 67, 53, 0.4); }
+  .neon-text-yellow { text-shadow: 0 0 10px rgba(251, 188, 5, 0.8), 0 0 20px rgba(251, 188, 5, 0.4); }
+  .neon-text-green { text-shadow: 0 0 10px rgba(52, 168, 83, 0.8), 0 0 20px rgba(52, 168, 83, 0.4); }
+
+  .neon-border-blue { box-shadow: 0 0 10px rgba(66, 133, 244, 0.5), inset 0 0 10px rgba(66, 133, 244, 0.2); border-color: #4285f4; }
+  .neon-border-red { box-shadow: 0 0 10px rgba(234, 67, 53, 0.5), inset 0 0 10px rgba(234, 67, 53, 0.2); border-color: #ea4335; }
+  .neon-border-yellow { box-shadow: 0 0 10px rgba(251, 188, 5, 0.5), inset 0 0 10px rgba(251, 188, 5, 0.2); border-color: #fbbc05; }
+  .neon-border-green { box-shadow: 0 0 10px rgba(52, 168, 83, 0.5), inset 0 0 10px rgba(52, 168, 83, 0.2); border-color: #34A853; }
+}
